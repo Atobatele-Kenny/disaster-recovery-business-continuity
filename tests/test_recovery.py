@@ -13,9 +13,18 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(r["application"]["finish"], 70)
     def test_rpo_breach(self):
         self.assertFalse(simulate(self.scenario)["recovered"]["reporting"]["rpo_met"])
+    def test_rto_boundary(self):
+        self.scenario["parallel_slots"] = 1
+        result = simulate(self.scenario)["recovered"]["database"]
+        self.assertEqual(result["finish"], 60)
+        self.assertTrue(result["rto_met"])
+
     def test_rto_breach(self):
         self.scenario["parallel_slots"] = 1
-        self.assertFalse(simulate(self.scenario)["recovered"]["database"]["rto_met"])
+        self.scenario["services"][2]["duration"] = 36
+        result = simulate(self.scenario)["recovered"]["database"]
+        self.assertEqual(result["finish"], 61)
+        self.assertFalse(result["rto_met"])
     def test_missing_backup(self):
         self.scenario["services"][2]["backup_age"] = None
         self.assertIn("application", simulate(self.scenario)["blocked"])

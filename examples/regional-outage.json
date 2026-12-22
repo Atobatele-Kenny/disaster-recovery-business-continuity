@@ -1,0 +1,57 @@
+{
+  "parallel_slots": 2,
+  "services": [
+    {
+      "name": "network",
+      "depends_on": [],
+      "duration": 15,
+      "rto": 30,
+      "rpo": 0,
+      "backup_age": 0,
+      "integrity_verified": true
+    },
+    {
+      "name": "identity",
+      "depends_on": [],
+      "duration": 10,
+      "rto": 30,
+      "rpo": 0,
+      "backup_age": 0,
+      "integrity_verified": true
+    },
+    {
+      "name": "database",
+      "depends_on": [
+        "network",
+        "identity"
+      ],
+      "duration": 35,
+      "rto": 60,
+      "rpo": 15,
+      "backup_age": 10,
+      "integrity_verified": true
+    },
+    {
+      "name": "application",
+      "depends_on": [
+        "database"
+      ],
+      "duration": 20,
+      "rto": 90,
+      "rpo": 0,
+      "backup_age": 0,
+      "integrity_verified": true
+    },
+    {
+      "name": "reporting",
+      "depends_on": [
+        "database"
+      ],
+      "duration": 30,
+      "rto": 120,
+      "rpo": 60,
+      "backup_age": 75,
+      "integrity_verified": true
+    }
+  ]
+}
